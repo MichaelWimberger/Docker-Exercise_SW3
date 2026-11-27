@@ -32,7 +32,7 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
       - name: Build and Docker push
-        uses: docker\docker-build-push-action@v5
+        uses: docker/build-push-action@v5
         with:
           context: .
           file: Dockerfile.optimized
