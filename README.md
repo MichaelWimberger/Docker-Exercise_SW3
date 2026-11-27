@@ -21,22 +21,26 @@ A `GET /{code}` request redirects to the original URL and increments a click cou
 
 Two links are seeded on first start: `/dotnet` and `/docker`.
 
-## Project layout
+## Run with Docker Compose
 
-```text
-url-shortener/
-├── Program.cs                     # app setup, Swagger, startup migration + seed
-├── Endpoints/LinkEndpoints.cs     # all endpoints
-├── Models/ShortLink.cs
-├── Contracts/LinkContracts.cs     # request/response records
-├── Data/
-│   ├── ShortLinkDbContext.cs
-│   ├── ShortLinkDbContextFactory.cs  # for `dotnet ef`
-│   └── Migrations/
-└── .env.example
+From the repository root, start the API and PostgreSQL:
+
+```sh
+docker compose up --build
 ```
+
+The API is available at <http://localhost:8080> and Swagger UI at
+<http://localhost:8080/swagger>. Compose uses `shortener` as a local default
+database password. To override it, copy `.env.example` to `.env` and set
+`POSTGRES_PASSWORD`. Do not use the development default in production.
+
+To select the intentionally inefficient image instead, change the Compose
+`dockerfile` from `Dockerfile.optimized` to `Dockerfile.inefficient`.
+
+Stop the services with `docker compose down`. Add `-v` only if you also want
+to delete the persisted PostgreSQL data.
 
 ## Requirements
 
-Docker with Compose v2 (the `docker compose` command). To run the
-API outside Docker you need the .NET 10 SDK and a PostgreSQL 17 instance.
+Docker with Compose v2 (the `docker compose` command). To run the API outside
+Docker you need the .NET 10 SDK and a PostgreSQL 17 instance.
